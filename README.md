@@ -27,12 +27,22 @@
   ·
   <a href="https://github.com/sseymakulak/ptcg-battle-intelligence">💻 GitHub Deposu</a>
   ·
+  <a href="https://pokemind-ai.streamlit.app/">🌐 Canlı Demo</a>
+  ·
   <a href="#-dashboard">🖥️ Dashboard</a>
   ·
   <a href="#-kurulum">🚀 Kurulum</a>
 </p>
 
 ---
+
+## 🌐 Canlı Demo
+
+PokéMind AI dashboard'unu çevrim içi olarak inceleyebilirsiniz:
+
+👉 **[PokéMind AI – Battle Intelligence](https://pokemind-ai.streamlit.app/)**
+
+Canlı uygulama üzerinden karşılaşma analizlerini, kazanma tahminlerini, model performansını ve açıklanabilir yapay zekâ sonuçlarını interaktif olarak inceleyebilirsiniz.
 
 ## 📌 Proje Hakkında
 
@@ -410,7 +420,7 @@ python -m pytest
 - Oyun içi zamansal örüntülerin incelenmesi
 - Daha detaylı karşılaşma durumu analizleri
 - Daha fazla karşılaşma verisiyle model genelleme performansının geliştirilmesi
-- Dashboard'un çevrim içi ortamda yayımlanması
+- Dashboard'un kullanıcı geri bildirimleriyle geliştirilmesi
 
 ## ⚠️ Sınırlılıklar
 
@@ -419,11 +429,6 @@ python -m pytest
 - Mevcut tahmin performansı sınırlıdır; sonuçlar kesin karşılaşma tahmini olarak değerlendirilmemelidir.
 - Özellik önem analizleri nedensellik göstermez.
 - Projenin tüm aşamalarını yeniden çalıştırmak için orijinal veri setine ve üretilen dosyalara erişim gerekir.
-
-
-
-- GitHub: [@sseymakulak](https://github.com/sseymakulak)
-- Proje: [PokéMind AI](https://github.com/sseymakulak/ptcg-battle-intelligence)
 
 ---
 

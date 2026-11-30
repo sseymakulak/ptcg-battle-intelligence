@@ -1,0 +1,59 @@
+{
+    "model_adi": "Random Forest",
+    "model_surumu": "1.0",
+    "ozellik_sayisi": 14,
+    "ozellikler": [
+        "round",
+        "turn",
+        "kendi_el_sayisi",
+        "rakip_el_sayisi",
+        "kendi_deste_sayisi",
+        "rakip_deste_sayisi",
+        "kendi_aktif_sayisi",
+        "rakip_aktif_sayisi",
+        "kendi_yedek_sayisi",
+        "rakip_yedek_sayisi",
+        "kendi_zehirli",
+        "rakip_zehirli",
+        "kendi_uyuyor",
+        "rakip_uyuyor"
+    ],
+    "hedef_kolon": "hedef",
+    "hedef_aciklamasi": {
+        "0": "Kayip",
+        "1": "Kazanma"
+    },
+    "egitim_gozlem_sayisi": 582364,
+    "test_gozlem_sayisi": 148380,
+    "egitim_karsilasma_sayisi": 1375,
+    "test_karsilasma_sayisi": 344,
+    "model_parametreleri": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 30,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 150,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "performans": {
+        "accuracy": 0.5893774669896367,
+        "precision": 0.5908861402270246,
+        "recall": 0.6810933967523257,
+        "f1": 0.6327910735054989,
+        "roc_auc": 0.6214018678545716
+    },
+    "egitim_tarihi": "2026-11-30T20:33:04"
+}

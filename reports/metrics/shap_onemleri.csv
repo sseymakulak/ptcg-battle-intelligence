@@ -1,0 +1,15 @@
+﻿ozellik,ortalama_shap
+rakip_yedek_sayisi,0.03736108760750513
+kendi_yedek_sayisi,0.03305106882911553
+rakip_deste_sayisi,0.026612273990500968
+kendi_deste_sayisi,0.017338674624080938
+rakip_el_sayisi,0.011279666845499692
+turn,0.00817572276013085
+rakip_aktif_sayisi,0.004347367933154256
+kendi_el_sayisi,0.004229262649766233
+round,0.002390291132332187
+kendi_zehirli,0.0023101392575416387
+kendi_aktif_sayisi,0.0022829176006839975
+rakip_zehirli,0.0007434195452254478
+kendi_uyuyor,0.0
+rakip_uyuyor,0.0

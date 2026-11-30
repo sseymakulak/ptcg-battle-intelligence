@@ -1,0 +1,70 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Raw data
+data/raw/
+data/external/
+*.zip
+*.7z
+*.rar
+
+# Large processed data
+data/processed/*.parquet
+data/processed/*.duckdb
+data/processed/*.db
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.old
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Keep project documentation placeholders
+!data/raw/README.md
+!data/processed/README.md
+
+# Local backups
+/scripts_backup_20261130/
+/models/trained/random_forest_14_ozellik_yedek.joblib
+
+# Large generated prediction files
+/reports/metrics/hatali_tahminler.csv
+/reports/metrics/tum_tahmin_sonuclari.csv
+
+# Legacy root-level test scripts
+/test_*.py

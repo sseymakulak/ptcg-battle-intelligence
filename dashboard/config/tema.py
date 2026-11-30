@@ -4,26 +4,45 @@ import streamlit as st
 
 def tema_uygula():
     """
-    PokéMind AI dashboard temasini uygular.
+    PokéMind AI dashboard temasını uygular.
     """
 
     st.markdown("""
     <style>
+        /* Ana uygulama */
         .stApp {
             background-color: #0B1020;
             color: #F1F5F9;
         }
 
+        /* Streamlit üst çubuğunu gizle */
         header[data-testid="stHeader"] {
-            background-color: #0B1020;
+            display: none;
         }
 
+        /* Üst araç çubuğunu gizle */
+        div[data-testid="stToolbar"] {
+            display: none;
+        }
+
+        /* Ana menüyü gizle */
+        #MainMenu {
+            visibility: hidden;
+        }
+
+        /* Alt bilgi alanını gizle */
+        footer {
+            visibility: hidden;
+        }
+
+        /* Ana içerik alanı */
         .block-container {
             padding-top: 2rem;
             padding-bottom: 3rem;
             max-width: 1450px;
         }
 
+        /* Sol navigasyon menüsü */
         section[data-testid="stSidebar"] {
             background-color: #11182B;
             border-right: 1px solid #26314D;
@@ -33,6 +52,7 @@ def tema_uygula():
             color: #E2E8F0;
         }
 
+        /* Başlıklar */
         h1, h2, h3 {
             color: #F8FAFC !important;
         }
@@ -41,6 +61,7 @@ def tema_uygula():
             color: #AAB6CC;
         }
 
+        /* Navigasyon seçenekleri */
         div[role="radiogroup"] label {
             background-color: #17213A;
             padding: 12px 15px;
@@ -58,6 +79,7 @@ def tema_uygula():
             border-color: #26314D;
         }
 
+        /* Karşılama kartı */
         .welcome-card {
             background: linear-gradient(135deg, #17213A, #25204A);
             border: 1px solid #493B82;
@@ -77,6 +99,7 @@ def tema_uygula():
             line-height: 1.7;
         }
 
+        /* Marka alanı */
         .brand-text {
             font-size: 25px;
             font-weight: 800;
@@ -90,6 +113,7 @@ def tema_uygula():
             letter-spacing: 1px;
         }
 
+        /* KPI kartları */
         .kpi-card {
             background: linear-gradient(145deg, #17213A, #202B49);
             border: 1px solid #344365;
@@ -110,6 +134,7 @@ def tema_uygula():
             margin-top: 12px;
         }
 
+        /* Streamlit metrikleri */
         div[data-testid="stMetric"] {
             background-color: #17213A;
             border: 1px solid #344365;

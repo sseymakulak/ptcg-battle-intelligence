@@ -1,322 +1,227 @@
-&#x20;\<p align="center">
-&#x20; \<img src="docs/images/genel_bakis1.png" width="100%" alt="PokéMind AI Dashboard" />
-\</p>
+ <p align="center">
+  <img src="docs/images/genel_bakis1.png" width="100%" alt="PokéMind AI Dashboard" />
+</p>
 
-\<h1 align="center">⚡ PokéMind AI\</h1>
-\<h3 align="center">Pokémon TCG Battle Intelligence\</h3>
+<h1 align="center">⚡ PokéMind AI</h1>
 
-\<p align="center">
-&#x20; \<strong>Oyun verilerini keşfet. Karşılaşmaları analiz et. Yapay zekâ ile sonuçları tahmin et.\</strong>
-\</p>
+<h3 align="center">Pokémon TCG Battle Intelligence</h3>
 
-\<p align="center">
-&#x20; Veri Bilimi · Veri Mühendisliği · Makine Öğrenmesi · Açıklanabilir Yapay Zekâ
-\</p>
+<p align="center">
+  <strong>Pokémon TCG karşılaşmalarını veriye dönüştür, örüntüleri keşfet ve sonuçları analiz et.</strong>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?style=flat-square&logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?style=flat-square\&logo=scikitlearn\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square\&logo=streamlit\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/DuckDB-Analytics-FFF000?style=flat-square&logo=duckdb&logoColor=black](https://img.shields.io/badge/DuckDB-Analytics-FFF000?style=flat-square\&logo=duckdb\&logoColor=black)" />
-&#x20; \<img src="[https://img.shields.io/badge/SHAP-Explainable%20AI-8B5CF6?style=flat-square](https://img.shields.io/badge/SHAP-Explainable%20AI-8B5CF6?style=flat-square)" />
-&#x20; \<img src="[https://img.shields.io/badge/Tests-22%20Passed-success?style=flat-square](https://img.shields.io/badge/Tests-22%20Passed-success?style=flat-square)" />
-\</p>
+<p align="center">
+  Veri Bilimi · Makine Öğrenmesi · Açıklanabilir Yapay Zekâ
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://pokemind-ai.streamlit.app/](https://pokemind-ai.streamlit.app/)">🌐 Canlı Demo\</a>
-&#x20; ·
-&#x20; \<a href="[https://github.com/sseymakulak/ptcg-battle-intelligence](https://github.com/sseymakulak/ptcg-battle-intelligence)">💻 GitHub\</a>
-&#x20; ·
-&#x20; \<a href="[https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data](https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data)">📊 Kaggle Veri Seti\</a>
-&#x20; ·
-&#x20; \<a href="#-dashboard">🖥️ Ekran Görüntüleri\</a>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--learn-Makine%20Öğrenmesi-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/DuckDB-Veri%20Analizi-FFF000?style=flat-square&logo=duckdb&logoColor=black" />
+  <img src="https://img.shields.io/badge/SHAP-Açıklanabilir%20YZ-8B5CF6?style=flat-square" />
+</p>
 
----
-
-## 👋 PokéMind AI Nedir?
-
-Bir Pokémon TCG karşılaşması sırasında oyuncuların elindeki kart sayısı, destesindeki kartlar, yedek Pokémon'ları ve oyun sırası gibi bilgiler karşılaşmanın gidişatı hakkında bize neler söyleyebilir?
-
-**PokéMind AI, bu soruya veri bilimi ve makine öğrenmesi ile cevap arayan bir karşılaşma analiz projesidir.**
-
-Pokémon Trading Card Game (TCG) karşılaşmalarına ait oyun kayıtlarını inceler, bu kayıtlardan anlamlı bilgiler çıkarır ve makine öğrenmesi kullanarak karşılaşma sonucunu tahmin etmeye çalışır.
-
-Üstelik yalnızca tahmin üretmekle kalmaz. Modelin hangi değişkenlere önem verdiğini de araştırır ve bütün analizleri interaktif bir web uygulamasında sunar.
-
-### 🎮 Basit bir örnekle düşünelim
-
-Bir Pokémon karşılaşmasında şu oyun durumunu ele alalım:
-
-| Oyun bilgisi                   | Örnek |
-| ------------------------------ | ----: |
-| Oyuncunun elindeki kart        |     5 |
-| Rakibin elindeki kart          |     3 |
-| Oyuncunun deste kartı          |    18 |
-| Rakibin deste kartı            |    12 |
-| Oyuncunun yedek Pokémon sayısı |     2 |
-| Rakibin yedek Pokémon sayısı   |     1 |
-| Mevcut tur                     |     8 |
-
-Bu bilgiler makine öğrenmesi modeline verildiğinde model, geçmiş karşılaşmalardan öğrendiği örüntülere dayanarak bir sonuç tahmini üretmeye çalışır.
-
-**PokéMind AI'nin temel fikri budur: Oyun durumlarını veriye dönüştürmek ve bu verilerden anlamlı tahminler elde etmek.**
-
-> Önemli: Proje gerçek zamanlı Pokémon oyunlarına bağlanmaz. Önceden kaydedilmiş karşılaşmaları analiz eder ve kullanıcının girdiği oyun durumu üzerinden tahmin üretir.
+<p align="center">
+  <a href="https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data">📊 Kaggle Veri Seti</a>
+  ·
+  <a href="https://github.com/sseymakulak/ptcg-battle-intelligence">💻 GitHub Deposu</a>
+  ·
+  <a href="https://pokemind-ai.streamlit.app/">🌐 Canlı Demo</a>
+  ·
+  <a href="#-dashboard">🖥️ Dashboard</a>
+  ·
+  <a href="#-kurulum">🚀 Kurulum</a>
+</p>
 
 ---
 
-## ✨ Proje Neler Yapabiliyor?
+## 🌐 Canlı Demo
 
-\<details>
-\<summary>\<strong>📊 Karşılaşmaları analiz eder\</strong>\</summary>
+PokéMind AI dashboard'unu çevrim içi olarak inceleyebilirsiniz:
 
-Toplam karşılaşma sayısını, galibiyet ve mağlubiyet dağılımlarını, oyun uzunluklarını ve temel istatistikleri inceler.
+👉 **[PokéMind AI – Battle Intelligence](https://pokemind-ai.streamlit.app/)**
 
-\</details>
+Canlı uygulama üzerinden karşılaşma analizlerini, kazanma tahminlerini, model performansını ve açıklanabilir yapay zekâ sonuçlarını interaktif olarak inceleyebilirsiniz.
 
-\<details>
-\<summary>\<strong>🤖 Kazanma tahmini üretir\</strong>\</summary>
+## 📌 Proje Hakkında
 
-Kullanıcının belirlediği oyun durumu özelliklerini Random Forest modeline aktarır ve modelin tahmin çıktısını gösterir.
+**PokéMind AI**, Pokémon Trading Card Game (TCG) karşılaşmalarını veri bilimi ve makine öğrenmesi yöntemleriyle incelemek amacıyla geliştirilmiş uçtan uca bir veri analizi projesidir.
 
-\</details>
+Ham karşılaşma verileri işlenerek analiz edilebilir veri setlerine dönüştürülür. Elde edilen veriler üzerinden oyun içi örüntüler araştırılır, makine öğrenmesi modelleri eğitilir ve tahminlerde etkili olan değişkenler Açıklanabilir Yapay Zekâ (XAI) yöntemleriyle incelenir.
 
-\<details>
-\<summary>\<strong>📈 Model başarısını değerlendirir\</strong>\</summary>
+Projenin temel araştırma sorusu:
 
-Accuracy, Precision, Recall, F1-score ve ROC-AUC gibi metriklerle model performansını inceler.
+> **Bir Pokémon TCG karşılaşması sırasında elde edilen oyun durumu bilgileri kullanılarak karşılaşmanın sonucuna ilişkin anlamlı tahminler yapılabilir mi?**
 
-\</details>
+PokéMind AI yalnızca bir tahmin modeli geliştirmeyi değil, ham veriden etkileşimli analiz paneline kadar uzanan veri bilimi sürecini uygulamayı hedefler.
 
-\<details>
-\<summary>\<strong>🔍 Yapay zekâ kararlarını açıklar\</strong>\</summary>
+### 🎯 Projenin Amaçları
 
-SHAP, Permutation Importance ve Random Forest Feature Importance yöntemleriyle modelin hangi özelliklere önem verdiğini gösterir.
+- Ham JSON verilerini işleyerek analiz edilebilir veri yapıları oluşturmak.
+- Karşılaşma sonuçlarını ve oyun içi istatistikleri incelemek.
+- Makine öğrenmesi için anlamlı özellikler oluşturmak.
+- Karşılaşma sonuçlarını tahmin edebilen modeller geliştirmek.
+- Model performansını farklı değerlendirme metrikleriyle ölçmek.
+- Tahminlerde etkili olan değişkenleri açıklanabilir yapay zekâ yöntemleriyle incelemek.
+- Analiz sonuçlarını etkileşimli bir Streamlit panelinde sunmak.
 
-\</details>
-
-\<details>
-\<summary>\<strong>🖥️ İnteraktif dashboard sunar\</strong>\</summary>
-
-Bütün analizleri beş ayrı sayfadan oluşan, koyu temalı bir Streamlit uygulamasında bir araya getirir.
-
-\</details>
-
----
-
-## 🌐 Canlı Uygulama
-
-\<blockquote>
-&#x20; \*\*PokéMind AI'yi kendiniz deneyin!\*\*
-
-Dashboard üzerinden karşılaşma istatistiklerini inceleyebilir, tahmin ekranını kullanabilir ve model analizlerini görüntüleyebilirsiniz.
-
-👉 [**PokéMind AI – Canlı Uygulamayı Aç**](https://pokemind-ai.streamlit.app/)
-
-\</blockquote>
-
----
-
-## 🔄 Proje Nasıl Çalışıyor?
-
-PokéMind AI, ham oyun kayıtlarından başlayarak kullanıcıların erişebildiği bir analiz uygulamasına kadar uzanan bir süreç izler.
-
-Bunu beş temel aşamada düşünebiliriz:
-
-| Aşama               | Ne yapılıyor?                                                    |
-| ------------------- | ---------------------------------------------------------------- |
-| 1. Veri toplama     | Kaggle'dan karşılaşma kayıtları alınıyor.                        |
-| 2. Veri işleme      | JSON dosyaları okunuyor, temizleniyor ve düzenleniyor.           |
-| 3. Veri analizi     | Karşılaşmalar inceleniyor ve model özellikleri hazırlanıyor.     |
-| 4. Makine öğrenmesi | Random Forest modeli eğitiliyor ve değerlendiriliyor.            |
-| 5. Sunum            | Sonuçlar Streamlit dashboard üzerinden kullanıcıya gösteriliyor. |
-
-### Projenin veri akışı
-
-```text
-                 KAGGLE VERİ SETİ
-                        |
-                        v
-                  HAM JSON VERİLERİ
-                        |
-                        v
-               VERİ ÇIKARIMI VE TEMİZLEME
-                        |
-                        v
-                ÖZELLİK MÜHENDİSLİĞİ
-                        |
-                        v
-                 İŞLENMİŞ VERİLER
-                        |
-                 +------+------+
-                 |             |
-                 v             v
-               DuckDB        Parquet
-                 |             |
-                 +------+------+
-                        |
-                        v
-                 MAKİNE ÖĞRENMESİ
-                        |
-                        v
-                 RANDOM FOREST
-                        |
-                 +------+------+
-                 |             |
-                 v             v
-             TAHMİNLER       MODEL ANALİZİ
-                 |             |
-                 |             v
-                 |            SHAP
-                 |       PERMUTATION IMPORTANCE
-                 |       FEATURE IMPORTANCE
-                 |             |
-                 +------+------+
-                        |
-                        v
-                 STREAMLIT DASHBOARD
-                        |
-                        v
-                  KULLANICI ARAYÜZÜ
-```
-
----
-
-## 📊 Kullanılan Veri Seti
+## 📊 Veri Seti
 
 Projede Kaggle üzerinde yayımlanan **Pokémon TCG AI Battle Challenge Playground Episodes** veri seti kullanılmıştır.
 
-📂 [Kaggle Veri Setini İncele](https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data)
+**[📂 Kaggle Veri Setini İncele](https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data)**
 
-Veri seti, Pokémon TCG karşılaşmalarına ait JSON formatındaki oyun kayıtlarından oluşmaktadır.
+Veri seti, karşılaşmalara ait JSON formatındaki oyun kayıtlarından oluşmaktadır.
 
-### Veri setimizin büyüklüğü
+### Veri Seti Özeti
 
-| Ölçüt                |           Değer |
-| -------------------- | --------------: |
-| Toplam kayıt         |           1.720 |
-| Normal karşılaşma    |           1.719 |
-| Özel kayıt           |               1 |
-| Oyuncu 0 galibiyeti  |             868 |
-| Oyuncu 0 mağlubiyeti |             851 |
-| Ham arşiv boyutu     | Yaklaşık 732 MB |
+| Ölçüt | Değer |
+|---|---:|
+| Toplam kayıt | 1.720 |
+| Normal karşılaşma | 1.719 |
+| Özel kayıt | 1 |
+| Oyuncu 0 galibiyeti | 868 |
+| Oyuncu 0 mağlubiyeti | 851 |
+| Ham arşiv boyutu | Yaklaşık 732 MB |
 
-Ham JSON kayıtları doğrudan model eğitiminde kullanılamayacağı için önce veri çıkarımı, temizleme ve dönüştürme işlemleri uygulanmıştır.
+Ham veri arşivi açıldığında çok daha fazla depolama alanına ihtiyaç duyulmaktadır. Bu nedenle ham veri dosyaları GitHub deposuna eklenmemiştir.
 
-### Neden DuckDB ve Parquet kullandık?
+## ⚙️ Veri İşleme Süreci
 
-- **DuckDB:** Karşılaşma verilerini SQL sorgularıyla analiz edebilmek ve dashboard'a veri sağlamak için kullanıldı.
-- **Parquet:** İşlenmiş verileri verimli ve analitik işlemlere uygun bir dosya formatında saklamak için kullanıldı.
+Ham JSON verileri doğrudan analiz ve makine öğrenmesi için uygun olmadığından aşamalı bir veri işleme süreci oluşturulmuştur.
 
-Projenin canlı uygulamasında kullanılan DuckDB dosyası GitHub deposunda bulunmaktadır. Ham veri arşivi ise boyutu nedeniyle depoya eklenmemiştir.
+### Veri İşleme Mimarisi
 
----
+```text
+              HAM JSON VERİLERİ
+                      |
+                      v
+                VERİ ÇIKARIMI
+                      |
+                      v
+                 VERİ İNCELEME
+                      |
+                      v
+                VERİ TEMİZLEME
+                      |
+                      v
+             ÖZELLİK MÜHENDİSLİĞİ
+                      |
+                      v
+              İŞLENMİŞ VERİ SETİ
+                      |
+               +------+------+
+               |             |
+               v             v
+             DuckDB        Parquet
+               |             |
+               +------+------+
+                      |
+                      v
+             MAKİNE ÖĞRENMESİ
+                      |
+                      v
+             MODEL DEĞERLENDİRME
+                      |
+                      v
+           AÇIKLANABİLİR YAPAY ZEKÂ
+                      |
+                      v
+               STREAMLIT PANELİ
+```
+
+### İşleme Aşamaları
+
+1. **Veri çıkarımı:** JSON dosyalarındaki karşılaşma kayıtları okunur ve veri yapısı incelenir.
+2. **Veri inceleme:** Eksik değerler, kayıt farklılıkları ve karşılaşma sonuçları değerlendirilir.
+3. **Veri temizleme:** Özel kayıtlar normal karşılaşmalardan ayrıştırılır.
+4. **Özellik mühendisliği:** Oyun durumuna ilişkin bilgiler sayısal özelliklere dönüştürülür.
+5. **Veri depolama:** İşlenmiş veriler DuckDB ve Parquet formatlarında saklanır.
+6. **Analiz ve modelleme:** İşlenmiş veri seti makine öğrenmesi ve dashboard aşamalarında kullanılır.
+
+### Veri Depolama
+
+| Dosya | Kullanım |
+|---|---|
+| `ptcg_analiz.duckdb` | Analitik veri tabanı |
+| `karsilasma_ozetleri.parquet` | İşlenmiş veri seti |
+
+```text
+data/
+└── processed/
+    ├── ptcg_analiz.duckdb
+    └── karsilasma_ozetleri.parquet
+```
 
 ## 🧠 Özellik Mühendisliği
 
-Makine öğrenmesi modelinin tahmin yapabilmesi için karşılaşma durumlarını sayısal özelliklerle temsil etmemiz gerekiyor.
+Makine öğrenmesi aşamasında karşılaşma durumlarını temsil eden toplam 14 özellik kullanılmıştır.
 
-Bu işleme **Feature Engineering (Özellik Mühendisliği)** denir.
-
-Projede toplam 14 özellik kullanılmıştır:
-
-| Özellik              | Açıklama                                  |
-| -------------------- | ----------------------------------------- |
-| `round`              | Mevcut tur                                |
-| `turn`               | Mevcut sıra                               |
-| `kendi_el_sayisi`    | Oyuncunun elindeki kart sayısı            |
-| `rakip_el_sayisi`    | Rakibin elindeki kart sayısı              |
-| `kendi_deste_sayisi` | Oyuncunun destesindeki kalan kart sayısı  |
-| `rakip_deste_sayisi` | Rakibin destesindeki kalan kart sayısı    |
-| `kendi_aktif_sayisi` | Oyuncunun aktif Pokémon bilgisi           |
-| `rakip_aktif_sayisi` | Rakibin aktif Pokémon bilgisi             |
+| Özellik | Açıklama |
+|---|---|
+| `round` | Mevcut tur |
+| `turn` | Mevcut sıra |
+| `kendi_el_sayisi` | Oyuncunun elindeki kart sayısı |
+| `rakip_el_sayisi` | Rakibin elindeki kart sayısı |
+| `kendi_deste_sayisi` | Oyuncunun destesindeki kalan kart sayısı |
+| `rakip_deste_sayisi` | Rakibin destesindeki kalan kart sayısı |
+| `kendi_aktif_sayisi` | Oyuncunun aktif Pokémon bilgisi |
+| `rakip_aktif_sayisi` | Rakibin aktif Pokémon bilgisi |
 | `kendi_yedek_sayisi` | Oyuncunun yedek alanındaki Pokémon sayısı |
-| `rakip_yedek_sayisi` | Rakibin yedek alanındaki Pokémon sayısı   |
-| `kendi_zehirli`      | Oyuncunun zehirlenme durumu               |
-| `rakip_zehirli`      | Rakibin zehirlenme durumu                 |
-| `kendi_uyuyor`       | Oyuncunun uyku durumu                     |
-| `rakip_uyuyor`       | Rakibin uyku durumu                       |
+| `rakip_yedek_sayisi` | Rakibin yedek alanındaki Pokémon sayısı |
+| `kendi_zehirli` | Oyuncunun zehirlenme durumu |
+| `rakip_zehirli` | Rakibin zehirlenme durumu |
+| `kendi_uyuyor` | Oyuncunun uyku durumu |
+| `rakip_uyuyor` | Rakibin uyku durumu |
 
-Bu özellikler sayesinde her karşılaşma, modelin işleyebileceği sayısal bir yapıya dönüştürülmüştür.
+## 🤖 Makine Öğrenmesi
 
----
+Projenin makine öğrenmesi aşamasında karşılaşma sonuçlarını tahmin etmeye yönelik sınıflandırma modelleri değerlendirilmiştir.
 
-## 🤖 Makine Öğrenmesi: Random Forest
+Ana model olarak **Random Forest (Rastgele Orman)** sınıflandırıcısı kullanılmıştır.
 
-Projede karşılaşma sonucunu tahmin etmek için **Random Forest (Rastgele Orman)** sınıflandırma algoritması kullanılmıştır.
+### Model Değerlendirme Yaklaşımı
 
-### Random Forest nasıl çalışır?
-
-Random Forest, birden fazla karar ağacının tahminlerini bir araya getiren bir makine öğrenmesi algoritmasıdır.
-
-Bunu şöyle düşünebiliriz:
-
-- Bir karar ağacı oyuncunun elindeki kart sayısına bakabilir.
-- Başka bir karar ağacı rakibin yedek Pokémon sayısını değerlendirebilir.
-- Bir diğeri mevcut tur bilgisini dikkate alabilir.
-
-Bu ağaçların sonuçları bir araya getirilerek nihai sınıflandırma tahmini oluşturulur.
-
-### Modeli nasıl değerlendirdik?
-
-Modelin daha önce görmediği karşılaşmalarda nasıl performans gösterdiğini ölçmek için:
+Veri sızıntısını azaltmak amacıyla eğitim ve test verileri karşılaşma kimliğine göre ayrılmıştır.
 
 - %80 eğitim / %20 test ayrımı
 - Karşılaşma kimliğine göre gruplandırılmış veri bölme
 - 5 katlı GroupKFold çapraz doğrulama
+- Accuracy, Precision, Recall, F1-score ve ROC-AUC
 - Confusion Matrix analizi
-- Accuracy, Precision, Recall, F1-score ve ROC-AUC metrikleri
 
-kullanılmıştır.
+### Random Forest Model Sonuçları
 
-Karşılaşma kimliğine göre bölme yaklaşımı, aynı karşılaşmanın farklı kayıtlarının hem eğitim hem test tarafında bulunmasından kaynaklanabilecek veri sızıntısı riskini azaltır.
+**Test verisi sonuçları**
 
-### Model sonuçları
-
-\<p align="center">
-&#x20; \<strong>Random Forest – Test Performansı\</strong>
-\</p>
-
-| Metrik               |      Değer |
-| -------------------- | ---------: |
-| Accuracy (Doğruluk)  | **0.5894** |
-| Precision (Kesinlik) |     0.5909 |
-| Recall (Duyarlılık)  |     0.6811 |
-| F1-score             |     0.6328 |
-| ROC-AUC              |     0.6214 |
+| Metrik | Değer |
+|---|---:|
+| Accuracy (Doğruluk) | 0.5894 |
+| Precision (Kesinlik) | 0.5909 |
+| Recall (Duyarlılık) | 0.6811 |
+| F1-score | 0.6328 |
+| ROC-AUC | 0.6214 |
 
 **5 katlı GroupKFold çapraz doğrulama sonuçları**
 
-| Metrik   | Ortalama |
-| -------- | -------: |
-| Accuracy |   0.5785 |
-| F1-score |   0.6212 |
-| ROC-AUC  |   0.6140 |
+| Metrik | Ortalama |
+|---|---:|
+| Accuracy | 0.5785 |
+| F1-score | 0.6212 |
+| ROC-AUC | 0.6140 |
 
-Bu sonuçlar modelin karşılaşma sonuçlarıyla ilişkili sınırlı bir tahmin sinyali yakaladığını göstermektedir.
-
-Model henüz yüksek doğrulukta bir tahmin sistemi değildir. Tahmin çıktıları kesin sonuç veya kalibre edilmiş gerçek olasılık olarak değerlendirilmemelidir.
-
----
+Bu sonuçlar modelin karşılaşma sonuçlarıyla ilişkili sınırlı bir tahmin sinyali yakaladığını göstermektedir. Model henüz yüksek doğrulukta bir tahmin sistemi değildir. Tahmin çıktıları kesin sonuç veya kalibre edilmiş gerçek olasılık olarak değerlendirilmemelidir.
 
 ## 🔍 Açıklanabilir Yapay Zekâ (XAI)
 
-Makine öğrenmesi modelleri tahmin üretebilir. Ancak önemli bir soru daha vardır:
+Bir makine öğrenmesi modelinin yalnızca tahmin üretmesi değil, bu tahminleri hangi değişkenlere dayanarak oluşturduğunun da incelenmesi önemlidir.
 
-**Model neden bu tahmini yaptı?**
+Projede üç farklı yöntem kullanılmıştır:
 
-Örneğin model bir oyuncunun kazanacağını tahmin ettiğinde, bu karar üzerinde hangi oyun özelliklerinin etkili olduğunu bilmek isteriz.
-
-Bu nedenle projede Açıklanabilir Yapay Zekâ (Explainable AI – XAI) yöntemleri kullanılmıştır.
-
-### Kullandığımız üç yöntem
-
-| Yöntem                               | Ne işe yarıyor?                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------- |
-| **SHAP**                             | Özelliklerin model tahminlerine katkısını inceler.                                    |
-| **Permutation Importance**           | Bir özelliğin bilgisi karıştırıldığında model performansının nasıl değiştiğini ölçer. |
-| **Random Forest Feature Importance** | Random Forest modelinin özellik önem değerlerini gösterir.                            |
+- **SHAP:** Özelliklerin bireysel model tahminlerine katkısını inceler.
+- **Permutation Importance:** Bir özelliğin değerleri karıştırıldığında model performansının nasıl değiştiğini ölçer.
+- **Random Forest Feature Importance:** Eğitilen Random Forest modelinin özellik önem değerlerini gösterir.
 
 Analizlerde rakibin yedek alanındaki Pokémon sayısı, oyuncunun yedek alanındaki Pokémon sayısı, deste sayıları, rakibin elindeki kart sayısı ve tur bilgisi gibi değişkenler öne çıkmıştır.
 
@@ -326,114 +231,86 @@ Bu sonuçlar modelin öğrendiği ilişkileri gösterir; oyun içindeki değişk
 
 ## 🖥️ Dashboard
 
-PokéMind AI, bütün analizleri beş ana sayfadan oluşan interaktif bir Streamlit uygulamasında sunar.
+PokéMind AI, analiz sonuçlarını kullanıcıların kolayca inceleyebilmesi için beş ana sayfadan oluşan etkileşimli bir Streamlit dashboard'u sunar.
 
-Arayüzde koyu lacivert arka plan, mor ve mavi vurgular kullanılmıştır.
+Arayüzde koyu lacivert arka plan, mor ve mavi vurgular kullanılarak bütünlüklü bir tasarım oluşturulmuştur.
 
-### 1. Genel Bakış
+### Genel Bakış
 
-\<details>
-\<summary>\<strong>Bu sayfada neler var?\</strong>\</summary>
+Veri setinin genel durumunu, karşılaşma sonuçlarını ve temel istatistikleri sunar.
 
-Veri setinin genel durumunu, toplam karşılaşma sayısını, galibiyet ve mağlubiyet dağılımlarını ve temel istatistikleri sunar.
+![Genel Bakış](docs/images/genel_bakis1.png)
 
-\</details>
+![Genel Bakış](docs/images/genel_bakis2.png)
 
+![Genel Bakış](docs/images/genel_bakis3.png)
 
+### Karşılaşma Analizi
 
+Karşılaşma istatistiklerini, sonuç dağılımlarını ve oyun özelliklerini incelemeyi sağlar.
 
+![Karşılaşma Analizi](docs/images/karsilasma_analizi1.png)
 
+![Karşılaşma Analizi](docs/images/karsilasma_analizi2.png)
 
+![Karşılaşma Analizi](docs/images/karsilasma_analizi3.png)
 
-### 2. Karşılaşma Analizi
+### Kazanma Tahmini
 
-\<details>
-\<summary>\<strong>Bu sayfada neler var?\</strong>\</summary>
+Seçilen oyun durumu özelliklerini kullanarak makine öğrenmesi modelinin tahmin çıktılarını incelemeyi sağlar.
 
-Karşılaşma kayıtlarını, sonuç dağılımlarını, oyun uzunluklarını ve karşılaşma istatistiklerini incelemeyi sağlar.
+![Kazanma Tahmini](docs/images/kazanma_tahmini1.png)
 
-\</details>
+![Kazanma Tahmini](docs/images/kazanma_tahmini2.png)
 
+### Model Performansı
 
+Sınıflandırma metrikleri ve karışıklık matrisi üzerinden model performansını değerlendirir.
 
+![Model Performansı](docs/images/model_performansi1.png)
 
+![Model Performansı](docs/images/model_performansi2.png)
 
+![Model Performansı](docs/images/model_performansi3.png)
 
+![Model Performansı](docs/images/model_performansi4.png)
 
-### 3. Kazanma Tahmini
+![Model Performansı](docs/images/model_performansi5.png)
 
-\<details>
-\<summary>\<strong>Bu sayfada neler var?\</strong>\</summary>
+### Açıklanabilir Yapay Zekâ
 
-Kullanıcının belirlediği oyun durumu özelliklerini Random Forest modeline aktararak tahmin çıktısını görüntülemesini sağlar.
+SHAP, Permutation Importance ve Random Forest özellik önem analizlerini görselleştirir.
 
-\</details>
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz1.png)
 
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz3.png)
 
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz4.png)
 
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz5.png)
 
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz6.png)
 
-### 4. Model Performansı
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz7.png)
 
-\<details>
-\<summary>\<strong>Bu sayfada neler var?\</strong>\</summary>
-
-Modelin doğruluk, kesinlik, duyarlılık, F1 ve ROC-AUC sonuçlarını ve karışıklık matrisini gösterir.
-
-\</details>
-
-
-
-
-
-
-
-
-
-
-
-### 5. Açıklanabilir Yapay Zekâ
-
-\<details>
-\<summary>\<strong>Bu sayfada neler var?\</strong>\</summary>
-
-SHAP, Permutation Importance ve Random Forest özellik önem analizlerini grafikler ve tablolarla görselleştirir.
-
-\</details>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![Açıklanabilir Yapay Zekâ](docs/images/aciklanabilir_yz12.png)
 
 ---
 
 ## 🛠️ Kullanılan Teknolojiler
 
-| Kategori                 | Teknolojiler                 |
-| ------------------------ | ---------------------------- |
-| Programlama Dili         | Python 3.11                  |
-| Veri İşleme              | Pandas, NumPy                |
-| Analitik Veri Tabanı     | DuckDB                       |
-| Veri Depolama            | Parquet                      |
-| Makine Öğrenmesi         | Scikit-learn                 |
+| Kategori | Teknolojiler |
+|---|---|
+| Programlama Dili | Python 3.11 |
+| Veri İşleme | Pandas, NumPy |
+| Analitik Veri Tabanı | DuckDB |
+| Veri Depolama | Parquet |
+| Makine Öğrenmesi | Scikit-learn |
 | Açıklanabilir Yapay Zekâ | SHAP, Permutation Importance |
-| Veri Görselleştirme      | Plotly, Matplotlib           |
-| İnteraktif Dashboard     | Streamlit                    |
-| Test                     | Pytest                       |
-| Sürüm Kontrolü           | Git, GitHub                  |
-| Deployment               | Streamlit Community Cloud    |
-
----
+| Veri Görselleştirme | Plotly, Matplotlib |
+| İnteraktif Panel | Streamlit |
+| Test | Pytest |
+| Sürüm Kontrolü | Git, GitHub |
 
 ## 📁 Proje Yapısı
 
@@ -464,25 +341,24 @@ ptcg-battle-intelligence/
 └── README.md
 ```
 
-*Not: Ham veri arşivi GitHub deposunda bulunmamaktadır. Projeyi sıfırdan yeniden çalıştırmak için orijinal veri setinin ve gerekli üretilmiş dosyaların hazırlanması gerekir.*
+*Not: Ham veriler, işlenmiş veri dosyaları ve model çıktıları GitHub deposunda bulunmayabilir.*
 
----
-
-## 🚀 Projeyi Yerel Ortamda Çalıştırma
+## 🚀 Kurulum
 
 ### Gereksinimler
 
 - Python 3.11
 - Git
+- Gerekli veri seti ve işlenmiş model/veri dosyaları
 
-### 1. Depoyu klonlayın
+### 1. Depoyu Klonlayın
 
 ```bash
 git clone https://github.com/sseymakulak/ptcg-battle-intelligence.git
 cd ptcg-battle-intelligence
 ```
 
-### 2. Sanal ortam oluşturun
+### 2. Sanal Ortam Oluşturun
 
 **Windows PowerShell**
 
@@ -498,19 +374,19 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Bağımlılıkları yükleyin
+### 3. Bağımlılıkları Yükleyin
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Veri ve model dosyalarını hazırlayın
+### 4. Veri ve Model Dosyalarını Hazırlayın
 
-Kaggle üzerinden veri setini indirin ve gerekli veri işleme adımlarını uygulayın.
+Kaggle üzerinden veri setini indirin ve projenin veri işleme adımlarını uygulayın.
 
-Uygulamanın ihtiyaç duyduğu DuckDB, Parquet ve model dosyalarını ilgili dizinlere yerleştirin.
+Uygulamanın beklediği konumlara gerekli DuckDB, Parquet ve model dosyalarını yerleştirin.
 
-### 5. Dashboard'u başlatın
+### 5. Dashboard'u Başlatın
 
 ```bash
 python -m streamlit run dashboard/ana_sayfa.py
@@ -522,8 +398,6 @@ Uygulama yerel ortamda şu adreste açılır:
 http://localhost:8501
 ```
 
----
-
 ## 🧪 Testler
 
 Proje kapsamında otomatik testler Pytest kullanılarak gerçekleştirilmiştir.
@@ -532,25 +406,11 @@ Proje kapsamında otomatik testler Pytest kullanılarak gerçekleştirilmiştir.
 python -m pytest
 ```
 
-Son kaydedilen test sonucu:
+**Son kaydedilen test sonucu:**
 
 ```text
 22 passed
 ```
-
----
-
-## ⚠️ Projenin Sınırlılıkları
-
-- Kullanılan veri seti belirli bir Pokémon TCG AI karşılaşma koleksiyonunu temsil etmektedir.
-- Model 14 seçilmiş özellik üzerinden eğitilmiştir.
-- Mevcut tahmin performansı sınırlıdır; sonuçlar kesin karşılaşma tahmini olarak değerlendirilmemelidir.
-- Modelin ürettiği skorlar kalibre edilmiş gerçek kazanma olasılıkları değildir.
-- Özellik önem analizleri nedensellik göstermez.
-- Proje gerçek zamanlı oyun takibi yapmaz; kayıtlı karşılaşmaları analiz eder.
-- Projenin tüm aşamalarını yeniden çalıştırmak için orijinal veri setine ve üretilen dosyalara erişim gerekir.
-
----
 
 ## 🔮 Gelecek Geliştirmeler
 
@@ -562,3 +422,18 @@ Son kaydedilen test sonucu:
 - Daha fazla karşılaşma verisiyle model genelleme performansının geliştirilmesi
 - Dashboard'un kullanıcı geri bildirimleriyle geliştirilmesi
 
+## ⚠️ Sınırlılıklar
+
+- Kullanılan veri seti belirli bir Pokémon TCG AI karşılaşma koleksiyonunu temsil etmektedir.
+- Model 14 seçilmiş özellik üzerinden eğitilmiştir.
+- Mevcut tahmin performansı sınırlıdır; sonuçlar kesin karşılaşma tahmini olarak değerlendirilmemelidir.
+- Özellik önem analizleri nedensellik göstermez.
+- Projenin tüm aşamalarını yeniden çalıştırmak için orijinal veri setine ve üretilen dosyalara erişim gerekir.
+
+---
+
+<p align="center">
+  <strong>⚡ PokéMind AI</strong>
+  <br />
+  <em>Veriyi keşfet. Karşılaşmayı anla. Örüntüleri ortaya çıkar.</em>
+</p>

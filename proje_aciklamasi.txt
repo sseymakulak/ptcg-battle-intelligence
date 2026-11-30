@@ -1,0 +1,278 @@
+POKEMIND AI
+Pokémon TCG Battle Intelligence
+================================
+
+PROJE NEDİR?
+------------
+
+PokéMind AI, Pokémon Trading Card Game (TCG) karşılaşmalarını veri bilimi ve
+makine öğrenmesi yöntemleriyle analiz eden bir projedir.
+
+Projenin temel amacı, bir karşılaşma sırasında oyuncuların oyun durumlarına
+ait bilgilerden yararlanarak karşılaşmanın sonucuna ilişkin tahmin üretmektir.
+
+Örneğin oyuncunun elindeki kart sayısı, rakibin elindeki kart sayısı,
+destelerde kalan kart sayıları, yedek Pokémon sayıları ve mevcut tur gibi
+bilgiler model tarafından değerlendirilir.
+
+PokéMind AI yalnızca tahmin üretmez. Karşılaşma verilerini analiz eder,
+modelin performansını ölçer, tahminlerde etkili olan özellikleri inceler
+ve bütün sonuçları kullanıcıların erişebileceği bir web uygulamasında sunar.
+
+ÖNEMLİ: Bu proje gerçek zamanlı Pokémon oyunlarına bağlanmaz. Önceden
+kaydedilmiş karşılaşma verilerini analiz eder. Kullanıcı, tahmin ekranında
+oyun durumuna ait özellikleri girerek modelin tahmin çıktısını görebilir.
+
+
+PROJE NE İŞE YARAR?
+-------------------
+
+PokéMind AI ile:
+
+1. Pokémon TCG karşılaşmalarına ait istatistikler incelenebilir.
+2. Galibiyet ve mağlubiyet dağılımları görüntülenebilir.
+3. Oyunların uzunlukları ve karşılaşma özellikleri analiz edilebilir.
+4. Girilen oyun durumu özelliklerine göre makine öğrenmesi tahmini alınabilir.
+5. Eğitilen modelin performansı farklı metriklerle değerlendirilebilir.
+6. Modelin tahminlerinde hangi özelliklere önem verdiği araştırılabilir.
+
+Kısacası proje, oyun kayıtlarını anlamlı verilere dönüştürür ve bu verilerden
+analiz ve tahmin üretir.
+
+
+PROJE NASIL ÇALIŞIR?
+--------------------
+
+Proje uçtan uca beş ana aşamadan oluşur:
+
+1. VERİ TOPLAMA
+   Kaggle üzerinde yayımlanan Pokémon TCG AI Battle Challenge Playground
+   Episodes veri setindeki JSON karşılaşma kayıtları kullanılır.
+
+2. VERİ İŞLEME
+   Ham JSON kayıtları okunur, gerekli bilgiler çıkarılır, veriler incelenir
+   ve analiz için uygun bir yapıya dönüştürülür.
+
+3. ÖZELLİK MÜHENDİSLİĞİ
+   Karşılaşma durumları makine öğrenmesinde kullanılabilecek sayısal
+   özelliklerle temsil edilir.
+
+4. MAKİNE ÖĞRENMESİ
+   Hazırlanan özellikler Random Forest sınıflandırma modelinde kullanılır.
+   Model, geçmiş karşılaşmalardan öğrendiği örüntülere dayanarak sonuç
+   tahmini üretmeye çalışır.
+
+5. SONUÇLARIN SUNULMASI
+   Veri analizleri, tahminler ve model değerlendirmeleri Streamlit tabanlı
+   web dashboard'u üzerinden kullanıcıya sunulur.
+
+
+VERİ SETİ
+---------
+
+Projede kullanılan veri seti:
+Pokémon TCG AI Battle Challenge Playground Episodes
+
+Kaggle bağlantısı:
+https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-28/data
+
+Veri setine ilişkin proje kapsamında incelenen özet:
+
+- Toplam kayıt: 1.720
+- Normal karşılaşma: 1.719
+- Özel kayıt: 1
+- Oyuncu 0 galibiyeti: 868
+- Oyuncu 0 mağlubiyeti: 851
+- Ham arşiv boyutu: yaklaşık 732 MB
+
+Ham JSON kayıtları doğrudan modelde kullanılmadığı için veri çıkarımı,
+temizleme ve dönüştürme işlemlerinden geçirilmiştir.
+
+VERİ DEPOLAMA
+-------------
+
+DuckDB:
+Karşılaşma verilerini SQL sorgularıyla analiz etmek ve dashboard'a veri
+sağlamak için kullanılır.
+
+Parquet:
+İşlenmiş verileri analitik işlemlere uygun biçimde saklamak için kullanılır.
+
+Canlı uygulamanın kullandığı DuckDB dosyası GitHub deposundadır. Ham veri
+arşivi boyutu nedeniyle GitHub deposuna eklenmemiştir.
+
+
+MAKİNE ÖĞRENMESİ
+----------------
+
+Projede karşılaşma sonucunu tahmin etmek amacıyla Random Forest
+(Rastgele Orman) sınıflandırma algoritması kullanılmıştır.
+
+Random Forest, birden fazla karar ağacının tahminlerini bir araya getirerek
+sınıflandırma yapan bir algoritmadır. Her ağaç, karşılaşmanın farklı
+özelliklerini değerlendirebilir. Ağaçların sonuçları birleştirilerek modelin
+tahmini oluşturulur.
+
+Modelde toplam 14 özellik kullanılmıştır:
+
+- round
+- turn
+- kendi_el_sayisi
+- rakip_el_sayisi
+- kendi_deste_sayisi
+- rakip_deste_sayisi
+- kendi_aktif_sayisi
+- rakip_aktif_sayisi
+- kendi_yedek_sayisi
+- rakip_yedek_sayisi
+- kendi_zehirli
+- rakip_zehirli
+- kendi_uyuyor
+- rakip_uyuyor
+
+Model değerlendirmesinde karşılaşma kimliğine göre gruplandırılmış
+%80 eğitim / %20 test ayrımı ve 5 katlı GroupKFold çapraz doğrulama
+kullanılmıştır. Bu yaklaşım, aynı karşılaşmaya ait kayıtların eğitim ve
+test kümelerine dağılmasından kaynaklanabilecek veri sızıntısı riskini
+azaltmayı amaçlar.
+
+TEST VERİSİ SONUÇLARI
+---------------------
+
+- Accuracy (Doğruluk): 0.5894
+- Precision (Kesinlik): 0.5909
+- Recall (Duyarlılık): 0.6811
+- F1-score: 0.6328
+- ROC-AUC: 0.6214
+
+5 KATLI GROUPKFOLD ÇAPRAZ DOĞRULAMA ORTALAMALARI
+------------------------------------------------
+
+- Accuracy: 0.5785
+- F1-score: 0.6212
+- ROC-AUC: 0.6140
+
+Bu sonuçlar modelin karşılaşma sonuçlarıyla ilişkili sınırlı bir tahmin
+sinyali yakaladığını göstermektedir. Modelin performansı henüz yüksek
+değildir. Tahmin çıktıları kesin sonuç veya kalibre edilmiş gerçek kazanma
+olasılığı olarak değerlendirilmemelidir.
+
+
+AÇIKLANABİLİR YAPAY ZEKÂ (XAI)
+------------------------------
+
+Bir modelin tahmin üretmesi kadar, tahmin sırasında hangi özelliklere
+önem verdiğini incelemek de önemlidir.
+
+Projede üç yöntem kullanılmıştır:
+
+1. SHAP
+   Özelliklerin model tahminlerine katkısını inceler.
+
+2. Permutation Importance
+   Bir özelliğin değerleri karıştırıldığında model performansının nasıl
+   değiştiğini ölçer.
+
+3. Random Forest Feature Importance
+   Random Forest modelinin özellik önem değerlerini gösterir.
+
+Analizlerde rakibin yedek alanındaki Pokémon sayısı, oyuncunun yedek
+alanındaki Pokémon sayısı, deste sayıları, rakibin elindeki kart sayısı
+ve tur bilgisi gibi değişkenler öne çıkmıştır.
+
+Bu sonuçlar modelin öğrendiği ilişkileri gösterir; değişkenlerin doğrudan
+nedensel etkisini kanıtlamaz.
+
+
+WEB UYGULAMASI / DASHBOARD
+--------------------------
+
+Proje, Streamlit kullanılarak beş sayfalı interaktif bir web uygulamasına
+dönüştürülmüştür.
+
+1. GENEL BAKIŞ
+   Veri setinin genel durumunu, toplam karşılaşma sayısını, galibiyet ve
+   mağlubiyet dağılımlarını ve temel istatistikleri gösterir.
+
+2. KARŞILAŞMA ANALİZİ
+   Karşılaşma kayıtlarını, sonuç dağılımlarını, oyun uzunluklarını ve
+   karşılaşma istatistiklerini incelemeyi sağlar.
+
+3. KAZANMA TAHMİNİ
+   Kullanıcının belirlediği oyun durumu özelliklerini Random Forest
+   modeline aktarır ve modelin tahmin çıktısını gösterir.
+
+4. MODEL PERFORMANSI
+   Accuracy, Precision, Recall, F1-score, ROC-AUC ve karışıklık matrisi
+   üzerinden model performansını sunar.
+
+5. AÇIKLANABİLİR YAPAY ZEKÂ
+   SHAP, Permutation Importance ve Random Forest özellik önem analizlerini
+   grafikler ve tablolarla görselleştirir.
+
+
+KULLANILAN TEKNOLOJİLER
+-----------------------
+
+- Python
+- Pandas
+- NumPy
+- DuckDB
+- Parquet
+- Scikit-learn
+- SHAP
+- Plotly
+- Matplotlib
+- Streamlit
+- Pytest
+- Git ve GitHub
+- Streamlit Community Cloud
+
+
+TEST VE CANLIYA ALMA
+--------------------
+
+Proje kapsamında otomatik testler Pytest ile çalıştırılmıştır.
+
+Son kaydedilen test sonucu:
+22 passed
+
+Uygulama Streamlit Community Cloud üzerinde yayımlanmıştır.
+
+Canlı uygulama:
+https://pokemind-ai.streamlit.app/
+
+GitHub deposu:
+https://github.com/sseymakulak/ptcg-battle-intelligence
+
+
+PROJENİN SINIRLILIKLARI
+----------------------
+
+- Veri seti belirli bir Pokémon TCG AI karşılaşma koleksiyonunu temsil eder.
+- Model 14 seçilmiş özellik üzerinden eğitilmiştir.
+- Mevcut tahmin performansı sınırlıdır.
+- Tahmin çıktıları kesin karşılaşma sonucu değildir.
+- Model skorları kalibre edilmiş gerçek kazanma olasılıkları değildir.
+- Özellik önem analizleri nedensellik göstermez.
+- Proje gerçek zamanlı oyun takibi yapmaz; kayıtlı karşılaşmaları analiz eder.
+- Projenin tüm veri işleme aşamalarını yeniden çalıştırmak için orijinal
+  veri setine ve gerekli üretilmiş dosyalara erişim gerekir.
+
+
+PROJENİN GENEL AMACI
+--------------------
+
+PokéMind AI, ham veriden başlayarak veri işleme, veri analizi, özellik
+mühendisliği, makine öğrenmesi, model değerlendirme, açıklanabilir yapay
+zekâ ve web uygulaması geliştirme aşamalarını bir araya getiren uçtan uca
+bir veri bilimi projesidir.
+
+Proje, yalnızca bir makine öğrenmesi modeli eğitmek yerine, verinin
+toplanmasından kullanıcıya sunulmasına kadar geçen sürecin tamamını
+uygulamayı amaçlamaktadır.
+
+------------------------------------------------------------
+PokéMind AI
+Veriyi keşfet. Karşılaşmayı anla. Örüntüleri ortaya çıkar.
+------------------------------------------------------------

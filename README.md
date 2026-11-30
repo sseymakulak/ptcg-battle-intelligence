@@ -430,10 +430,3 @@ python -m pytest
 - Özellik önem analizleri nedensellik göstermez.
 - Projenin tüm aşamalarını yeniden çalıştırmak için orijinal veri setine ve üretilen dosyalara erişim gerekir.
 
----
-
-<p align="center">
-  <strong>⚡ PokéMind AI</strong>
-  <br />
-  <em>Veriyi keşfet. Karşılaşmayı anla. Örüntüleri ortaya çıkar.</em>
-</p>
